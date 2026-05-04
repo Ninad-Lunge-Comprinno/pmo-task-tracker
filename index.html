@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PMO Project & Bandwidth Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Daily standup control room</p>
+          <h1>PMO updates, ownership, and team bandwidth in one living view.</h1>
+          <p class="hero-copy">
+            Convert long standup notes into trackable project actions, ETAs,
+            blockers, and team load signals without losing the human context.
+          </p>
+        </div>
+
+        <aside class="today-card">
+          <span>Today</span>
+          <strong>29 Apr</strong>
+          <p>Focus: overdue ETAs, owner follow-ups, and overloaded contributors.</p>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Project summary">
+        <article>
+          <span id="metricProjects">0</span>
+          <p>Active projects</p>
+        </article>
+        <article>
+          <span id="metricActions">0</span>
+          <p>Open actions</p>
+        </article>
+        <article>
+          <span id="metricDueSoon">0</span>
+          <p>Due this week</p>
+        </article>
+        <article>
+          <span id="metricBlocked">0</span>
+          <p>Needs escalation</p>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Project filters">
+        <div>
+          <label for="searchInput">Search tracker</label>
+          <input id="searchInput" type="search" placeholder="Project, owner, action..." />
+        </div>
+        <div>
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="on-track">On track</option>
+            <option value="at-risk">At risk</option>
+            <option value="blocked">Blocked</option>
+            <option value="waiting">Waiting on customer</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="insights-grid" aria-label="PMO visualizations">
+        <section class="panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Portfolio health</p>
+              <h2>Status mix</h2>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div id="statusDonut" class="donut" role="img" aria-label="Project status distribution"></div>
+            <div id="statusLegend" class="legend"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Due pressure</p>
+              <h2>ETA radar</h2>
+            </div>
+          </div>
+          <div id="etaRadar" class="eta-radar"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Ownership</p>
+              <h2>Load heatmap</h2>
+            </div>
+          </div>
+          <div id="ownerHeatmap" class="heatmap"></div>
+        </section>
+      </section>
+
+      <section class="grid">
+        <section class="panel project-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Ongoing + presales</p>
+              <h2>Project update board</h2>
+            </div>
+            <button id="resetFilters" type="button">Reset view</button>
+          </div>
+          <div id="projectList" class="project-list"></div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Bandwidth</p>
+                <h2>Team load</h2>
+              </div>
+            </div>
+            <div id="bandwidthList" class="bandwidth-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Escalations</p>
+                <h2>Attention queue</h2>
+              </div>
+            </div>
+            <div id="attentionQueue" class="attention-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Copy out</p>
+                <h2>Daily summary</h2>
+              </div>
+              <div class="button-row">
+                <button id="copySummary" type="button">Copy</button>
+                <button id="sendSlack" type="button">Send Slack</button>
+              </div>
+            </div>
+            <p id="slackStatus" class="slack-status" role="status"></p>
+            <textarea id="summaryText" class="summary-box" readonly></textarea>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Meeting output</p>
+                <h2>Standup rhythm</h2>
+              </div>
+            </div>
+            <ol class="rhythm-list">
+              <li>Review blockers and overdue ETAs first.</li>
+              <li>Confirm owner and next action for every update.</li>
+              <li>Move presales items into project board after kickoff.</li>
+              <li>Use bandwidth view before assigning new follow-ups.</li>
+            </ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
