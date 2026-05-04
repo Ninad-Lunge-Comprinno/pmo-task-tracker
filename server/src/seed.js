@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { connectDatabase } from "./config/db.js";
-import { env } from "./config/env.js";
+import { env, validateEnv } from "./config/env.js";
 import { Project } from "./models/Project.js";
 import { TeamMember } from "./models/TeamMember.js";
 import { User } from "./models/User.js";
@@ -161,6 +161,7 @@ const withRetry = async (operationName, operation, attempts = 3) => {
   throw lastError;
 };
 
+validateEnv();
 await connectDatabase();
 
 const members = [];

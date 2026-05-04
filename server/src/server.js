@@ -1,9 +1,16 @@
 import { app } from "./app.js";
 import { connectDatabase } from "./config/db.js";
-import { env } from "./config/env.js";
+import { env, validateEnv } from "./config/env.js";
 
-await connectDatabase();
+try {
+  validateEnv();
+  await connectDatabase();
 
-app.listen(env.port, () => {
-  console.log(`API server running on http://localhost:${env.port}`);
-});
+  app.listen(env.port, "0.0.0.0", () => {
+    console.log(`API server running on port ${env.port}`);
+  });
+} catch (error) {
+  console.error("Server startup failed");
+  console.error(error.message);
+  process.exit(1);
+}
