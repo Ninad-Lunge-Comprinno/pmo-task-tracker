@@ -118,6 +118,52 @@ To find a Slack member ID, open the person's Slack profile, click the three-dot 
 - `GET /api/slack/preview`
 - `POST /api/slack/send`
 
+## Render Deployment
+
+Deploy as two services: one API web service and one static frontend.
+
+Backend service:
+
+```text
+Root Directory: server
+Build Command: npm install && npm run build
+Start Command: npm start
+Health Check Path: /health
+```
+
+Backend environment variables:
+
+```text
+MONGO_URI=your MongoDB Atlas connection string
+MONGO_DB_NAME=pmo_task_tracker
+JWT_SECRET=long random secret
+JWT_EXPIRES_IN=8h
+CLIENT_ORIGINS=https://your-render-client.onrender.com
+SLACK_WEBHOOK_URL=your Slack webhook URL
+```
+
+Frontend static service:
+
+```text
+Root Directory: client
+Build Command: npm install && npm run build
+Publish Directory: dist
+```
+
+Frontend environment variables:
+
+```text
+VITE_API_BASE_URL=https://your-render-api.onrender.com
+```
+
+After both services exist, update backend `CLIENT_ORIGINS` with the frontend Render URL. If you use both a Render URL and a custom domain, comma-separate them:
+
+```text
+CLIENT_ORIGINS=https://your-render-client.onrender.com,https://pmo.yourdomain.com
+```
+
+This repo also includes `render.yaml` as a blueprint option.
+
 ## Notes
 
 - Do not commit `.env` files or Slack webhook URLs.

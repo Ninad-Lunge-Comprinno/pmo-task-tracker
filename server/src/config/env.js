@@ -17,6 +17,10 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "8h",
   clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+  clientOrigins: (process.env.CLIENT_ORIGINS || process.env.CLIENT_ORIGIN || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   slackWebhookUrl: process.env.SLACK_WEBHOOK_URL || "",
   seedAdminName: process.env.SEED_ADMIN_NAME || "PMO Admin",
   seedAdminEmail: process.env.SEED_ADMIN_EMAIL || "admin@example.com",
